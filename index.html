@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>*,:root{box-sizing:border-box}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Sasikarn Vongin</title>
+<meta name="claude:search" content="Portfolio website draft for designer Sasikarn Vongin. A quiet index with an intro, a list of projects that preview images on hover or tap, and a list of collaborators.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Layout: one left-aligned text index in a single mono size */
+:root{--bg:#000;--fg:#e9e9e6;--mute:#8b8b86;--line:#2b2b29;--font:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:13px/1.6 var(--font)}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+a{color:inherit;text-underline-offset:3px}
+header{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;text-transform:uppercase;letter-spacing:.06em;}
+.intro{max-width:56ch;margin:40px 0 56px}
+h2{font:inherit;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 8px}
+ul{list-style:none;margin:0;padding:0}
+main{max-width:720px}
+.row{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);width:100%;padding:4px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.row:hover,.row:hover span,.row[aria-expanded="true"],.row[aria-expanded="true"] span{background:var(--fg);color:var(--bg)}
+.row:focus-visible{outline:1px solid var(--fg);outline-offset:2px}
+.ph{aspect-ratio:4/3;display:grid;place-items:center;color:#222;background:var(--c)}
+.inline{margin:12px 0 20px;max-width:480px}
+#float{position:fixed;right:32px;top:72px;width:min(34vw,440px);pointer-events:none}
+.collab{margin-top:56px}
+.collab ul{color:var(--mute)}
+.collab a{text-decoration:none}
+.collab a:hover{color:var(--fg);text-decoration:underline}
+footer{margin-top:56px;color:var(--mute)}
+footer{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.menu{display:flex;flex-direction:column;align-items:flex-start;gap:0;text-transform:uppercase;letter-spacing:.06em}
+.menu a{text-decoration:none}
+.menu a:hover{background:var(--fg);color:var(--bg)}
+.intro{margin:0;padding:80px 0 64px}
+.menu,.collab,footer{padding:64px 0;margin:0}
+footer{padding-bottom:0;padding-top:96px}
+header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 6ch;align-items:start}
+header .intro{margin:0;padding:0;max-width:none}
+@media (max-width:480px){header{column-gap:2ch}}
+header>a{justify-self:start}
+@media (min-width:700px){header{grid-template-columns:1fr auto 1fr}header .intro{grid-column:2}}
+.menu,.collab{padding:0;margin-top:180px}
+footer{padding-top:0;margin-top:200px}
+.collab h2{margin-bottom:24px}
+.collab ul,.menu,header{line-height:1.3}
+.cols{display:grid;grid-template-columns:max(23ch,calc((100vw - 32px - 29.7ch)/4)) minmax(0,1fr);column-gap:2ch;align-items:start;margin-top:180px}
+.cols .collab{margin:0}
+@media (max-width:480px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.menu a[href="#cv"]{margin-top:1.3em}
+.menu{gap:0}
+.menu a{text-decoration:none;line-height:1.15}
+.menu a:hover{background:var(--fg);color:var(--bg);text-decoration:none}
+.menu a::before{content:"\2192  " / "";white-space:pre}
+.menu a:hover::before{background:var(--bg);color:var(--fg)}
+@media (hover:hover){.menu a::before{display:none}}
+footer{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end}
+footer>:last-child{justify-self:end}
+.menu{gap:0}
+.menu a{line-height:1.3}
+footer{font-size:11px}
+@media (max-width:480px){header .intro{font-size:11px;padding-top:2px}footer{grid-template-columns:auto auto auto;justify-content:space-between}}
+.menu{position:relative}
+#soon{position:absolute;top:0;pointer-events:none;color:var(--mute);text-transform:none;letter-spacing:0}
+body,header .intro,h2,.menu a,#soon{font-size:13px}
+footer{font-size:11px}
+@media (max-width:480px){header .intro{font-size:11.5px}}
+@media (max-width:480px){header .intro{padding-top:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a href="#home" style="text-decoration:none">Sasikarn Vongin</a><p class="intro">Bangkok-born, London-based<br>Design and design direction</p></header>
+<main>
+<nav class="menu" id="menu"><a href="#branding">Branding</a><a href="#type">Type</a><a href="#cv">CV</a><span id="soon" role="status" hidden>Coming Soon...</span></nav>
+<section id="v-cv" hidden><h2>CV</h2><p>CV coming soon.</p></section>
+<section id="v-branding" hidden><h2>Branding</h2><ul class="index" id="Branding"></ul></section>
+<section id="v-type" hidden><h2>Type</h2><ul class="index" id="Type design"></ul></section>
+<div id="float" class="ph" hidden></div>
+<div class="cols"><section class="collab"><h2>Clients</h2><ul><li>Apple</li><li>Netflix</li><li>Google</li><li>Meta</li><li>TikTok</li><li>YouTube</li><li>Premier League</li><li>UEFA</li><li>Instagram</li><li>Burger King</li><li>KFC</li><li>Yves Saint Laurent</li><li>BAO</li><li>Unilever</li><li>Riot Games</li><li>Colgate</li><li>Major League Baseball</li><li>Cancer Research UK</li><li>HM Government</li><li>Revolut</li><li>eBay</li><li>Ford</li><li>Canva</li><li>BlackRock</li></ul></section><section class="collab"><h2>Collaborators</h2><ul id="collab"></ul></section></div>
+</main>
+<footer><span>© 2026 Sasikarn Vongin</span><a href="mailto:info@sasikarnvongin.com">Contact</a><a href="https://www.linkedin.com/in/sasikarn-vongin-594237143/" target="_blank" rel="noopener">LinkedIn</a></footer>
+</div>
+<script>
+const projects=[["Project one","Branding","#d9d4c7"],["Project two","Type design","#c5d0d6"],["Project three","Branding","#d8c8cb"],["Project four","Type design","#c9d3c4"],["Project five","Branding","#d3cddd"]];
+const collab=[["Mother London","motherlondon.com"],["Mother Berlin","motherberlin.com"],["MØRNING.FYI","morning.fyi"],["Systems Studio","systems-studio.com"],["Jones Knowles Ritchie","jkrglobal.com"],["Hogarth WW","hogarth.com"],["Matta","makeitmatta.com"],["CAKE","lon.havas.com/cake/"],["VML","vml.com"],["House Of Greenland","houseofgreenland.com"],["Havas","havas.com"],["WELOVETHIS","welovethisltd.co.uk"],["Monotype","monotype.com"],["Colophon Foundry","colophon-foundry.org"],["Dalton Maag","daltonmaag.com"],["Black Foundry","black-foundry.com"],["Lettermatic","lettermatic.com"],["TypeTogether","type-together.com"]];
+const float=document.getElementById("float"),hover=matchMedia("(hover:hover) and (min-width:800px)");
+for(const [name,type,c] of projects){
+  const li=document.createElement("li");
+  li.innerHTML=`<button class="row" aria-expanded="false"><span>${name}</span></button><div class="ph inline" style="--c:${c}" hidden>${name} image</div>`;
+  const b=li.firstChild,img=li.lastChild;
+  const show=e=>{if(hover.matches){float.style.setProperty("--c",c);float.textContent=name+" image";float.hidden=false}};
+  b.onmouseenter=show;b.onmouseleave=()=>float.hidden=true;
+  b.onclick=()=>{float.hidden=true;img.hidden=!img.hidden;b.setAttribute("aria-expanded",!img.hidden)};
+  document.getElementById(type).append(li);
+}
+for(const [n,u] of collab){const li=document.createElement("li");li.innerHTML=`<a href="https://${u}" target="_blank" rel="noopener">${n}</a>`;document.getElementById("collab").append(li)}
+function route(){
+  const v=location.hash.slice(1),sub=v==="branding"||v==="type"||v==="cv";
+  document.getElementById("menu").hidden=sub;
+  document.querySelector(".cols").hidden=sub;
+  for(const k of ["branding","type","cv"])document.getElementById("v-"+k).hidden=v!==k;
+  float.hidden=true;
+  if(sub)document.getElementById("v-"+v).style.marginTop="40px";
+  scrollTo(0,0);
+}
+(()=>{const menu=document.getElementById("menu"),soon=document.getElementById("soon");
+const show=e=>{soon.style.left=document.querySelector("header .intro").getBoundingClientRect().left-menu.getBoundingClientRect().left+"px";soon.hidden=false};
+const hide=()=>soon.hidden=true;
+for(const a of menu.querySelectorAll("a")){
+  a.addEventListener("click",e=>{e.preventDefault();show(e)});
+  a.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")show(e)});a.addEventListener("focus",show);
+  a.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")hide()});a.addEventListener("blur",hide);
+}
+addEventListener("click",e=>{if(!menu.contains(e.target))hide()})})();
+</script>
+</body>
+</html>
